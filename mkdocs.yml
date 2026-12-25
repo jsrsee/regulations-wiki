@@ -41,9 +41,11 @@ markdown_extensions:
 extra_css:
   - https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css
   - css/site.css
+  - css/preview.css
 extra_javascript:
   - js/reader.js
   - js/graph.js
+  - js/preview.js
 
 nav:
   - 홈: index.md
