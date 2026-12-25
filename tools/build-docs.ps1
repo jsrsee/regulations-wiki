@@ -33,6 +33,8 @@ foreach ($d in $doc.Values) {
   # Mask the name of the person who filled in the sample seal register.
   $t = [regex]::Replace($t, '(시설사무관(?:[\s,]|<[^>]+>)*성\s*명(?:[\s:]|<[^>]+>)*)[가-힣]{2,4}', '$1○○○')
   $d.source = [regex]::Match($t, '(?m)^> 원본 파일: (.+)$').Groups[1].Value
+  # Articles whose number is mistyped in the source ('21조(', '제46('): keep the text, treat as an article.
+  $t = [regex]::Replace($t, '(?m)^((?:\d+조|제\d+)\((?:[^()]|\([^()]*\))*\))\s*', "#### `$1`n`n")
   $used = @{}; $d.blocks = @(); $first = $true
   foreach ($b in [regex]::Split($t, '\n\s*\n')) {
     $b = $b.TrimEnd().TrimStart("`n"); if ($b.Trim() -eq '') { continue }
@@ -41,7 +43,7 @@ foreach ($d in $doc.Values) {
     $o = @{ raw = $b; kind = 'p' }
     if ($b -match '^(#{2,6}) (.+)$') {
       $h = $matches[2].Trim(); $o.text = $h; $key = $null
-      if ($matches[1].Length -eq 4) { $o.kind = 'art'; $a = [regex]::Match($h, '^제\s*(\d+)\s*조(?:의\s*(\d+))?'); $key = 'a' + $a.Groups[1].Value; if ($a.Groups[2].Success) { $key += '-' + $a.Groups[2].Value } }
+      if ($matches[1].Length -eq 4) { $o.kind = 'art'; $a = [regex]::Match($h, '^제?\s*(\d+)\s*조?(?:의\s*(\d+))?'); $key = 'a' + $a.Groups[1].Value; if ($a.Groups[2].Success) { $key += '-' + $a.Groups[2].Value } }
       elseif ($h -match '별\s*표') { $o.kind = 'annex'; $a = [regex]::Match($h, '별\s*표\s*제?\s*(\d+)?(?:의(\d+))?'); $key = 'x' + $a.Groups[1].Value; if ($a.Groups[2].Success) { $key += '-' + $a.Groups[2].Value } }
       elseif ($h -match '별\s*지') { $o.kind = 'annex'; $a = [regex]::Match($h, '별\s*지\s*제?\s*(\d+)?\s*(?:호)?(?:의(\d+))?'); $key = 's' + $a.Groups[1].Value; if ($a.Groups[2].Success) { $key += '-' + $a.Groups[2].Value } }
       elseif ($h -match '^부\s*칙') { $o.kind = 'head'; $key = 'addenda' }

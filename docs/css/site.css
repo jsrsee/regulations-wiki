@@ -35,6 +35,8 @@
 .md-typeset p.n2 { padding-left: 4.4em; text-indent: -1.1em; margin: .3em 0; }
 .md-typeset p.n3 { padding-left: 5.7em; text-indent: -1.1em; margin: .3em 0; }
 .md-typeset .headerlink { margin-left: .3rem; }
+.md-typeset .art > h3 > .headerlink { position: absolute; margin-left: .05rem; }
+.md-typeset h1 { color: var(--md-typeset-color); font-weight: 700; }
 .md-typeset :target { scroll-margin-top: 5.6rem; }
 .md-typeset .art:has(> h3:target) { background: var(--soft); box-shadow: 0 0 0 .4rem var(--soft); border-radius: 2px; }
 .md-typeset .rel a { display: inline-block; margin: 0 .3rem .4rem 0; padding: .15rem .6rem; border: 1px solid var(--line); border-radius: 1rem; }
